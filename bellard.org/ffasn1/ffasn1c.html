@@ -418,7 +418,33 @@ there was an error. The decoded value can be freed with
 error is returned in <var>err</var>.
 </p>
 </dd>
+<dt><code>asn1_ssize_t asn1_uper_decode2(void **pdata, const ASN1CType *p, const uint8_t *buf, size_t buf_len, ASN1Error *err, const ASN1PERDecodeParams *params);</code></dt>
+<dd><p>Same as <code>asn1_uper_decode</code> but with additional parameters. The additional parameters are the following:
+</p>
+<dl compact="compact">
+<dt><code>strict_mode</code></dt>
+<dd><p>(default = false). If true, the decoding is less tolerant regarding not spec compliant messages which were incorrectly accepted in previous releases. In particular:
+    </p><ul>
+<li> padding bits must be zero
+    </li><li> disallow non-canonical length encoding
+    </li><li> disallow non-canonical small non negative whole number encoding
+    </li><li> sequence extension bitmaps must be non-empty
+    </li><li> extension groups must be non-empty
+    </li></ul>
+</dd>
+<dt><code>phas_unknown_extensions</code></dt>
+<dd><p>(default = NULL). If it is not NULL, <code>*phas_unknown_extensions</code> is
+    set to true after decoding if unknown <code>SEQUENCE</code> or <code>SET</code>
+  extensions were encountered and to false otherwise.
+  </p></dd>
+</dl>
+
+</dd>
 <dt><code>asn1_ssize_t asn1_aper_decode(void **pdata, const ASN1CType *p, const uint8_t *buf, size_t buf_len, ASN1Error *err);</code></dt>
+<dd><p>Same for aligned PER decoding.
+</p>
+</dd>
+<dt><code>asn1_ssize_t asn1_aper_decode2(void **pdata, const ASN1CType *p, const uint8_t *buf, size_t buf_len, ASN1Error *err, const ASN1PERDecodeParams *params);</code></dt>
 <dd><p>Same for aligned PER decoding.
 </p>
 </dd>
@@ -442,6 +468,8 @@ error is returned in <var>err</var>.
 <dd><p>Same for JER decoding.
 </p></dd>
 </dl>
+
+
 
 <a name="Constraint-check"></a>
 <h3 class="section">7.5 Constraint check</h3>
